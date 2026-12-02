@@ -4,11 +4,6 @@ import {MAP_APPEARANCE} from './appearance.js';
 const $=id=>document.getElementById(id);
 // Honor old bookmarks without starting the retired playback or waiting for a map.
 if(location.hash==='#point-batches')location.replace('#accuracy');
-const film=$('project-film'),play=$('film-play');
-play.hidden=false;
-play.addEventListener('click',async()=>{try{await film.play();}catch{film.controls=true;play.hidden=true;film.focus();}});
-film.addEventListener('play',()=>{play.hidden=true;});
-film.addEventListener('pause',()=>{play.hidden=false;});
 
 const picker=$('scene'),status=$('load-state'),layers=[...document.querySelectorAll('[data-level]')];
 const explorer=$('explorer');
